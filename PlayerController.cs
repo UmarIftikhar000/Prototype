@@ -2,10 +2,10 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
-    public float speed = 8f;
-    public float turnSpeed;
-    public float horizontalInput;
-    public float verticalInput;
+    private float speed = 15f;
+    private float turnSpeed = 22f;
+    private float horizontalInput;
+    private float verticalInput;
     void Start()
     {
         
@@ -14,13 +14,15 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        //We added Player Inputs
         horizontalInput = Input.GetAxis("Horizontal");
         verticalInput = Input.GetAxis("Vertical");
 
 
-        //We'll move the vehicle forward and left or right
-        transform.Translate(Vector3.forward * Time.deltaTime * speed);
-        transform.Translate(Vector3.right * Time.deltaTime * turnSpeed * horizontalInput);
+        //We move the vehicle forward and left or right
+        transform.Translate(Vector3.forward * Time.deltaTime * speed * verticalInput);
+        //We rotate the vehicle
+        transform.Rotate(Vector3.up, Time.deltaTime * turnSpeed * horizontalInput);
 
                 
         
